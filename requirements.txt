@@ -1,0 +1,16 @@
+streamlit
+google-genai
+python-dotenv
+python-docx
+python-pptx
+pypdf
+pandas==2.3.3
+json-repair
+requests
+beautifulsoup4
+starlette==1.10.0
+uvicorn==0.54.0
+anyio==4.16.0
+fastapi==0.168.0
+annotated-doc==0.0.7
+opentelemetry-api==1.46.1

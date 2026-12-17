@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組長小助理 TeamLead Agent</title>
+<link rel="stylesheet" href="/static/style.css">
+<script type="module" src="/static/app.js"></script>
+<link rel="stylesheet" href="/static/workbench.css">
+</head>
+<body>
+<svg class="waves" preserveAspectRatio="none" viewBox="0 0 1500 900" aria-hidden="true">
+ <path fill="#f5e8d7" d="M0 0H1500V35C1200 138 950 -54 660 44S300 -80 0 116Z"/>
+ <path fill="#fff" d="M200 82Q445 -42 675 15T1100 16Q885 78 662 24T200 82"/>
+ <path fill="#f1dfc6" d="M0 760C330 1020 540 741 940 877S1240 700 1500 813V900H0Z"/>
+</svg>
+<div id="service" class="banner" role="alert" hidden></div>
+<div class="app" id="app">
+  <header class="topbar">
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="開啟選單" aria-expanded="false" aria-controls="sidebar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="brand" href="#/projects" aria-label="組長小助理 首頁">
+      <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M4 18 24 9l20 9-20 9z"/><path d="M12 22v9c0 3 5.5 6 12 6s12-3 12-6v-9"/><path d="M40 20v10"/><circle cx="40" cy="32" r="1.8"/>
+      </svg>
+      <span class="brand-text"><strong>組長小助理</strong><em>TeamLead Agent</em></span>
+    </a>
+    <span class="proto-tag" title="新版網頁開發中，部分頁面尚未實作">開發中</span>
+    <div class="top-right">
+      <span class="live" id="live" role="status" aria-live="polite"><span class="dot"></span><span class="live-text">連線中…</span></span>
+      <button class="icon-btn" aria-label="通知中心" id="bell">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>
+      </button>
+      <button class="icon-btn" aria-label="說明" id="help">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7"/><path d="M12 17h.01"/></svg>
+      </button>
+      <span class="avatar" aria-label="使用者"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 13 6 4l7 5h6l7-5 1 9c6 18-28 18-22 0Z" fill="#faf5eb"/><path d="M10 15v2m12-2v2m-8 3q2 2 4 0M2 18l5 1m18 0 5-1"/></svg></span>
+    </div>
+  </header>
+
+  <aside class="sidebar" id="sidebar" aria-label="主要導覽">
+    <nav class="nav">
+      <a href="#/page/assistant" data-nav="assistant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Agent 助理</a>
+      <a href="#/projects" data-nav="projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7l2 2h9v11H3z"/></svg>我的專題</a>
+      <a href="#/page/schedule" data-nav="schedule"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>我的時程</a>
+      <a href="#/page/memory" data-nav="memory"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a4 4 0 0 0-4 4 4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 8 0 4 4 0 0 0 4-4 4 4 0 0 0-4-4 4 4 0 0 0-4-4z"/></svg>規則與記憶</a>
+      <a href="#/page/settings" data-nav="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>Agent 設定</a>
+    </nav>
+    <div class="recent">
+      <div class="recent-title">專題對話</div>
+      <ul id="recentList"><li class="muted">載入中…</li></ul>
+      <p class="hint">依本次置頂、最近瀏覽及操作紀錄排序。</p>
+    </div>
+    <svg class="plant" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 190">
+<g fill="none" stroke="#c6a172" stroke-width="1.4"><path d="M-5 190Q21 110 92 72M27 128Q51 76 52 45M44 111Q68 90 114 105M8 161Q36 132 67 137"/></g>
+<g fill="#dfc49e"><path d="M51 69Q40 39 77 9Q79 48 51 69M71 85Q81 56 128 59Q101 87 71 85M67 102Q104 84 133 121Q98 121 67 102M27 143Q52 121 86 142Q55 155 27 143M28 128Q-4 115 2 77Q33 89 28 128M44 93Q18 78 23 40Q49 52 44 93"/></g></svg>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+
+  <main class="main" id="main" tabindex="-1"></main>
+</div>
+
+<div class="modal-layer" id="modalLayer" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" id="modal">
+    <div class="modal-head">
+      <button class="icon-btn back-btn" id="modalBack" aria-label="返回上一層" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <h2 id="modalTitle"></h2>
+      <button class="icon-btn" id="modalClose" aria-label="關閉">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+</body>
+</html>
